@@ -104,7 +104,11 @@
         body.sidebar-open #sidebar-toggle span:nth-child(2) { opacity: 0; transform: scaleX(0); }
         body.sidebar-open #sidebar-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-        #logo-area { display: flex; align-items: center; gap: 8px; }
+        #logo-area { display: flex; align-items: center; gap: 8px; cursor: pointer; border-radius: 10px; outline: none; -webkit-tap-highlight-color: transparent; }
+        #logo-area .logo-icon { transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease; }
+        #logo-area:hover .logo-icon { transform: translateY(-1px); filter: brightness(1.08); }
+        #logo-area:active .logo-icon { transform: scale(0.94); }
+        #logo-area:focus-visible .logo-icon { box-shadow: 0 0 0 3px rgba(26,163,232,0.45) !important; }
         #logo-area .logo-icon {
             width: auto; min-width: 32px; padding: 0 10px; height: 32px;
             background: linear-gradient(135deg, #3b82f6, #6366f1);
@@ -889,7 +893,14 @@ body:not(.theme-light) #clock-analog div:last-child {
         .hv-year { display: inline-flex; align-items: center; background: #fff; border: 1px solid rgba(10,77,122,0.14); border-radius: 10px; padding: 2px; }
         .hv-year button { border: 0; background: transparent; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; color: #335a74; display: grid; place-items: center; }
         .hv-year button:hover { background: #e8f6fd; color: #08395e; }
-        .hv-year b { min-width: 96px; text-align: center; font-weight: 600; font-size: 0.9rem; color: #08395e; }
+        .hv-year b { min-width: 96px; padding: 0 6px; text-align: center; font-weight: 600; font-size: 0.9rem; color: #08395e; white-space: nowrap; }
+        /* สลับมุมมอง: ตั้งแต่เดือนนี้ / ทั้งปี */
+        .hv-seg { display: inline-flex; background: #fff; border: 1px solid rgba(10,77,122,0.14); border-radius: 10px; padding: 2px; gap: 2px; }
+        .hv-seg button { font-family: inherit; font-size: 0.76rem; font-weight: 500; border: 0; background: transparent; color: #557084; padding: 6px 12px; border-radius: 8px; cursor: pointer; transition: all 0.18s; white-space: nowrap; }
+        .hv-seg button:hover { color: #08395e; background: #f0f8fe; }
+        .hv-seg button.on { background: #0d7fc2; color: #fff; box-shadow: 0 3px 10px -4px rgba(13,127,194,0.6); }
+        .hv-now { font-style: normal; font-size: 0.6rem; font-weight: 600; color: #fff; background: #0d7fc2; padding: 1px 8px; border-radius: 20px; margin-left: 6px; vertical-align: middle; }
+        .hv-month h4 .hv-mt { display: inline-flex; align-items: center; }
         .hv-close { width: 34px; height: 34px; padding: 0; justify-content: center; }
 
         .hv-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
@@ -937,7 +948,7 @@ body:not(.theme-light) #clock-analog div:last-child {
         .hv-side { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; }
         .hv-switch { display: inline-flex; align-items: center; gap: 7px; font-size: 0.72rem; color: #557084; cursor: pointer; user-select: none; }
         .hv-switch input { width: 15px; height: 15px; accent-color: #0d7fc2; cursor: pointer; }
-        .hv-list { max-height: calc(100vh - 340px); min-height: 220px; overflow-y: auto; scrollbar-width: thin; }
+        .hv-list { position: relative; max-height: calc(100vh - 340px); min-height: 220px; overflow-y: auto; scrollbar-width: thin; }
         .hv-lm { position: sticky; top: 0; background: #f7fafc; font-size: 0.7rem; font-weight: 600; color: #557084; padding: 6px 18px; border-bottom: 1px solid rgba(10,77,122,0.06); z-index: 1; }
         .hv-li { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 18px; border-bottom: 1px solid rgba(10,77,122,0.05); cursor: pointer; transition: background 0.15s; }
         .hv-li:hover { background: #f5f9fc; }
@@ -1247,7 +1258,7 @@ body:not(.theme-light) #clock-analog div:last-child {
         <button id="sidebar-toggle" title="เปิด/ปิดเมนู" aria-label="Toggle sidebar">
             <span></span><span></span><span></span>
         </button>
-        <div id="logo-area">
+        <div id="logo-area" role="button" tabindex="0" title="กลับหน้าหลัก และรีเฟรชระบบ" aria-label="กลับหน้าหลัก และรีเฟรชระบบ">
             <div class="logo-icon">GIANT</div>
             <div>
                 <h1></h1>
@@ -1334,6 +1345,12 @@ body:not(.theme-light) #clock-analog div:last-child {
             <div class="cat-items">
                 <button class="nav-item lazy-frame" data-src="https://script.google.com/macros/s/AKfycbxYgB-5Rnh-i9XMvs_LxkwGK6PATlwso5nVAR7VQ4CCj1o2-kW4oS8B7rNyu4WVwTfN9A/exec">
                     <span class="nav-item-dot"></span><span class="nav-item-text">MMPT</span>
+                </button>
+                
+            </div>
+            <div class="cat-items">
+                <button class="nav-item lazy-frame" data-src="https://script.google.com/macros/s/AKfycbx_Y02lAUhTIK_YDu-0efKpzVZg6XVyeW2XshiDPCEBpfFW88pZzh0-mZGNyMTF21uFqw/exec">
+                    <span class="nav-item-dot"></span><span class="nav-item-text">ALL</span>
                 </button>
                 
             </div>
@@ -1455,14 +1472,10 @@ body:not(.theme-light) #clock-analog div:last-child {
             </button>
             <div class="cat-items">
                 <button class="nav-item" data-src="https://script.google.com/macros/s/AKfycbxF-aspVmc-pY_Zum_KijM-iETVvNrWbc8GgcYYhr60QnZsGc_63eNTwfLUYfT07GrThg/exec"><span class="nav-item-dot"></span><span class="nav-item-text">🌎 จัดเส้นทาง</span></button>
-                <button class="nav-item" data-src="https://script.google.com/a/macros/giantinterholding.co.th/s/AKfycbyE9vz2RZIOvJUixIh8FuBYq5vvI3r7wzmWT_kzZIFCMG66PTm1VuNyH9SOLNKg-ctb/exec"><span class="nav-item-dot"></span><span class="nav-item-text">ตารางวางบิล</span></button>
-                <button class="nav-item" data-src="https://script.google.com/macros/s/AKfycbx9u61wkYIzSHtygqkJJJo45q-h60AbwYaj1QIc4hwOZfjm8zjXFI8Rdxf72lclEaL3nA/exec"><span class="nav-item-dot"></span><span class="nav-item-text">Flow System</span></button>
                 <button class="nav-item" data-src="https://script.google.com/macros/s/AKfycbyA5OEZvGOMRbTT4z9nQbO3DzlLBK7BhkTWM0JKnS5jvq88hMWWHjETc-IurhDfbVFmeA/exec"><span class="nav-item-dot"></span><span class="nav-item-text">ประวัติจัดส่ง</span></button>
                 <button class="nav-item" data-src="https://script.google.com/a/macros/giantinterholding.co.th/s/AKfycbyyu5ECPk-UfuH1TFef1xoRK1LcPcpp9Skz4saZ0DpujDG41XNheeQZXy67OiR-hH2nJA/exec"><span class="nav-item-dot"></span><span class="nav-item-text">จองรถส่วนกลาง</span></button>
                 <button class="nav-item" data-src="https://script.google.com/a/macros/giantinterholding.co.th/s/AKfycbz1qyrJI_SyFHwCKVWHznpnEz5WfBK9AHHYgNEq_3JbTyupQuHP-JfwtNJ6EWPF_XdYRA/exec"><span class="nav-item-dot"></span><span class="nav-item-text">ภาษีประกันรถยนต์</span></button>
                  <button class="nav-item" data-src="https://script.google.com/macros/s/AKfycbwKDC_aDKIJpWh5F6jB-n6DoZ9WXNQfT8V2kOZsQU8Y-xnceLUgAFTab0yGNwxYF9uL1w/exec"><span class="nav-item-dot"></span><span class="nav-item-text">เอกสาร LG</span></button>
-                 <button class="nav-item" data-src="https://script.google.com/macros/s/AKfycbx26LfK3gXT0WhGWp-_o2OY3upFESeHpqTGXt-6S_Naee2Xd4SAVe-BBDxn_tUn_BsA/exec"><span class="nav-item-dot"></span><span class="nav-item-text">รายการตรวจสอบสินค้า</span></button>
-                 <button class="nav-item" data-src="https://script.google.com/macros/s/AKfycbxnsVLJ5gU2RCaz7Jp5k2Vfal3Jjh9YYdeEi6mTd3jTwev-asewXuJNpc1fG9tcc1Z4/exec"><span class="nav-item-dot"></span><span class="nav-item-text">Logistics QC System</span></button>
                  <button class="nav-item" data-src="https://script.google.com/macros/s/AKfycbxgJxU0oBZAHrNIWfAA9yU1iisOL2K8VDz--wWMe4R2kKXf7HnNhYGz36cFyv9L7kod/exec"><span class="nav-item-dot"></span><span class="nav-item-text">แผนวิเคราห์ต้นทุนก่อนจัดส่ง</span></button>
             </div>
         </div>
@@ -1624,6 +1637,10 @@ body:not(.theme-light) #clock-analog div:last-child {
                         <div class="hv-title">ปฏิทินวันหยุดโรงงาน</div>
                     </div>
                     <div class="hv-tools">
+                        <div class="hv-seg" id="hv-seg">
+                            <button data-mode="ahead">ตั้งแต่เดือนนี้</button>
+                            <button data-mode="year">ทั้งปี</button>
+                        </div>
                         <button class="hv-btn" id="hv-today">วันนี้</button>
                         <div class="hv-year">
                             <button id="hv-prev" title="ปีก่อน"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -1859,7 +1876,17 @@ document.addEventListener('DOMContentLoaded', function() {
         ['booking-btn','manager-btn','meeting-btn','holiday-btn','audit-btn'].forEach(function(id) { var el = document.getElementById(id); if (el) el.classList.remove('active-btn'); });
     }
 
-    function resetToWelcome() { stopBookingFrame(); stopManagerFrame(); stopMeetingFrame(); showWelcomeState(); loadNews(); showToast(); }
+    // กลับหน้าหลัก + รีเฟรชทั้งหมด: ล้างหน้าระบบที่เปิดค้างไว้ (เปิดใหม่จะโหลดสด) + โหลดข่าวและวันหยุดใหม่
+    function resetToWelcome() {
+        stopBookingFrame(); stopManagerFrame(); stopMeetingFrame();
+        Object.keys(iframeCache).forEach(function(src) { iframeCache[src].remove(); delete iframeCache[src]; });
+        showWelcomeState();
+        bridgePromise = null;
+        loadHolidays(true);   // โหลดก่อน (force) แล้ว loadNews จะใช้การเชื่อมต่อเดียวกัน
+        loadNews();
+        if (IS_MOBILE()) closeSidebar();
+        showToast();
+    }
 
     document.querySelectorAll('.nav-item[data-src]').forEach(function(btn) {
         btn.addEventListener('click', function() {
@@ -1870,6 +1897,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     document.getElementById('refresh-btn').addEventListener('click', resetToWelcome);
+    var logoArea = document.getElementById('logo-area');
+    logoArea.addEventListener('click', resetToWelcome);
+    logoArea.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resetToWelcome(); } });
 
     function showToast() { var t = document.getElementById('toast'); t.classList.add('show'); setTimeout(function() { t.classList.remove('show'); }, 2800); }
 
@@ -2298,6 +2328,11 @@ document.addEventListener('DOMContentLoaded', function() {
     var holLoaded = false, holLoading = false;
     var holYear = new Date().getFullYear();
     var HOL_WK_KEY = 'gih-hol-show-weekly';
+    // มุมมอง: 'ahead' = 12 เดือนนับจากเดือนปัจจุบัน (ค่าเริ่มต้น) | 'year' = ม.ค.–ธ.ค. แบบเดิม
+    var HOL_MODE_KEY = 'gih-hol-mode';
+    var holMode = (function() { try { return localStorage.getItem(HOL_MODE_KEY) === 'year' ? 'year' : 'ahead'; } catch (e) { return 'ahead'; } })();
+    var holStart = (function() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), 1); })();
+    var wkCache = {};
 
     function hPad(n) { return ('0' + n).slice(-2); }
     function hYmd(d) { return d.getFullYear() + '-' + hPad(d.getMonth() + 1) + '-' + hPad(d.getDate()); }
@@ -2312,13 +2347,28 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     function showWeekly() { try { return localStorage.getItem(HOL_WK_KEY) === '1'; } catch (e) { return false; } }
 
+    // เช็กวันหยุดโดยดูว่าปีของวันนั้นมีแถว "ประจำสัปดาห์" ในชีตไหม (รองรับช่วงที่คร่อมปี)
+    function wkFor(y) { if (!(y in wkCache)) wkCache[y] = hasWeeklyRows(y); return wkCache[y]; }
+    function isOff(d) { return isOffDay(d, wkFor(d.getFullYear())); }
+
+    // ช่วงที่กำลังแสดง: ahead = เดือนเริ่ม + 11 เดือนถัดไป | year = ทั้งปี
+    function holRange() {
+        if (holMode === 'ahead') {
+            var s = new Date(holStart);
+            return { s: s, e: new Date(s.getFullYear(), s.getMonth() + 12, 0) };
+        }
+        return { s: new Date(holYear, 0, 1), e: new Date(holYear, 11, 31) };
+    }
+    function monYY(d) { return MONTHS_TH[d.getMonth()] + ' ' + String(d.getFullYear() + 543).slice(-2); }
+    function rangeLabel(r) { return holMode === 'ahead' ? monYY(r.s) + ' – ' + monYY(r.e) : 'พ.ศ. ' + (holYear + 543); }
+
     // ช่วงหยุดยาว: วันหยุดต่อเนื่อง (รวมอาทิตย์/วันหยุดประจำสัปดาห์) ตั้งแต่ 3 วันขึ้นไป ที่มีวันหยุดพิเศษอย่างน้อย 1 วัน
-    function longBreaks(y) {
-        var out = [], wk = hasWeeklyRows(y), run = null;
-        var d = new Date(y, 0, 1), end = new Date(y, 11, 31);
+    function longBreaks(start, end) {
+        var out = [], run = null;
+        var d = new Date(start);
         while (d <= end) {
             var k = hYmd(d);
-            if (isOffDay(d, wk)) {
+            if (isOff(d)) {
                 if (!run) run = { s: new Date(d), e: new Date(d), names: [] };
                 run.e = new Date(d);
                 if (HOL[k] && !isWeeklyName(HOL[k]) && run.names.indexOf(HOL[k]) < 0) run.names.push(HOL[k]);
@@ -2339,18 +2389,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function renderHolidays() {
         var box = document.getElementById('hv-content');
-        document.getElementById('hv-year').textContent = 'พ.ศ. ' + (holYear + 543);
+        var ahead = holMode === 'ahead';
+        var r = holRange(), sk = hYmd(r.s), ek = hYmd(r.e);
+        document.getElementById('hv-year').textContent = rangeLabel(r);
+        document.getElementById('hv-prev').title = ahead ? 'เดือนก่อน' : 'ปีก่อน';
+        document.getElementById('hv-next').title = ahead ? 'เดือนถัดไป' : 'ปีถัดไป';
+        document.querySelectorAll('#hv-seg button').forEach(function(b) { b.classList.toggle('on', b.dataset.mode === holMode); });
         if (!holLoaded) return;
         var y = holYear, today = hToday(), tk = hYmd(today);
-        var wk = hasWeeklyRows(y);
-        var specials = specialHolidays(y);
+        var inRange = function(k) { return k >= sk && k <= ek; };
+        var specials = Object.keys(HOL).filter(function(k) { return inRange(k) && !isWeeklyName(HOL[k]); }).sort();
         var specialWeekdays = specials.filter(function(k) { return hParse(k).getDay() !== 0; }).length;
         var off = 0, total = 0, remainWork = 0;
-        for (var d = new Date(y, 0, 1); d.getFullYear() === y; d.setDate(d.getDate() + 1)) {
-            total++; var o = isOffDay(d, wk); if (o) off++; else if (d >= today) remainWork++;
+        for (var d = new Date(r.s); d <= r.e; d.setDate(d.getDate() + 1)) {
+            total++; var o = isOff(d); if (o) off++; else if (d >= today) remainWork++;
         }
         var nx = nextHoliday();
-        var breaks = longBreaks(y);
+        var breaks = longBreaks(r.s, r.e);
 
         // ── hero
         var h = '<div class="hv-hero">';
@@ -2365,27 +2420,30 @@ document.addEventListener('DOMContentLoaded', function() {
             h += '<div class="hv-card hv-next"><div class="hv-next-txt"><div class="hv-next-lbl">วันหยุดถัดไป</div><div class="hv-next-name">ยังไม่มีข้อมูลในชีต</div></div>' + mascotHTML('far') + '</div>';
         }
         h += '<div class="hv-card hv-stat"><div class="v red">' + specials.length + '</div><div class="l">วันหยุดพิเศษ / นักขัตฤกษ์' + (specialWeekdays !== specials.length ? ' (ตรงวันทำงาน ' + specialWeekdays + ')' : '') + '</div></div>';
-        h += '<div class="hv-card hv-stat"><div class="v">' + (total - off) + '</div><div class="l">วันทำงานทั้งปี · หยุดรวม ' + off + ' วัน</div></div>';
-        h += '<div class="hv-card hv-stat"><div class="v">' + (y === today.getFullYear() ? remainWork : y < today.getFullYear() ? 0 : total - off) + '</div><div class="l">วันทำงานที่เหลือในปีนี้</div></div>';
+        h += '<div class="hv-card hv-stat"><div class="v">' + (total - off) + '</div><div class="l">' + (ahead ? 'วันทำงานใน 12 เดือนนี้' : 'วันทำงานทั้งปี') + ' · หยุดรวม ' + off + ' วัน</div></div>';
+        h += '<div class="hv-card hv-stat"><div class="v">' + remainWork + '</div><div class="l">' + (ahead ? 'วันทำงานที่เหลือ ถึง ' + shortDate(r.e) + ' ' + String(r.e.getFullYear() + 543).slice(-2) : 'วันทำงานที่เหลือในปีนี้') + '</div></div>';
         h += '</div>';
 
         // ── months
-        h += '<div class="hv-body"><div class="hv-card"><div class="hv-card-h"><h3>ภาพรวมทั้งปี ' + (y + 543) + '</h3>' +
+        h += '<div class="hv-body"><div class="hv-card"><div class="hv-card-h"><h3>' + (ahead ? '12 เดือนข้างหน้า · ' + rangeLabel(r) : 'ภาพรวมทั้งปี ' + (y + 543)) + '</h3>' +
             '<div class="hv-legend"><span><i class="lg-h"></i>วันหยุดพิเศษ</span><span><i class="lg-w"></i>หยุดประจำสัปดาห์</span><span><i class="lg-t"></i>วันนี้</span></div></div><div class="hv-months">';
-        for (var m = 0; m < 12; m++) {
-            var first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), cnt = 0;
+        for (var i12 = 0; i12 < 12; i12++) {
+            var first = new Date(r.s.getFullYear(), r.s.getMonth() + i12, 1);
+            var my = first.getFullYear(), m = first.getMonth();
+            var days = new Date(my, m + 1, 0).getDate(), cnt = 0;
             var g = WEEK_HEAD.map(function(w, i) { return '<div class="wd' + (i === 6 ? ' su' : '') + '">' + w + '</div>'; }).join('');
             for (var b = 0; b < (first.getDay() + 6) % 7; b++) g += '<div></div>';
             for (var dd = 1; dd <= days; dd++) {
-                var dt = new Date(y, m, dd), k = hYmd(dt), name = HOL[k];
+                var dt = new Date(my, m, dd), k = hYmd(dt), name = HOL[k];
                 var special = name && !isWeeklyName(name);
-                var weekly = !special && isOffDay(dt, wk);
+                var weekly = !special && isOff(dt);
                 if (special) cnt++;
                 var cls = 'hv-d' + (dt.getDay() === 0 ? ' su' : '') + (special ? ' hol' : weekly ? ' wk' : '') + (k === tk ? ' today' : dt < today ? ' past' : '');
                 g += '<div class="' + cls + '"' + (name ? ' title="' + esc(name) + '"' : '') + (special ? ' data-k="' + k + '"' : '') + '>' + dd + '</div>';
             }
-            var cur = y === today.getFullYear() && m === today.getMonth();
-            h += '<div class="hv-month' + (cur ? ' cur' : '') + '" id="hv-m' + m + '"><h4>' + MONTHS_FULL_TH[m] + (cnt ? '<small>หยุด ' + cnt + ' วัน</small>' : '') + '</h4><div class="hv-grid">' + g + '</div></div>';
+            var cur = my === today.getFullYear() && m === today.getMonth();
+            var mTitle = MONTHS_FULL_TH[m] + (ahead ? ' ' + (my + 543) : '') + (cur ? '<em class="hv-now">เดือนนี้</em>' : '');
+            h += '<div class="hv-month' + (cur ? ' cur' : '') + '" id="hv-m-' + my + '-' + m + '"><h4><span class="hv-mt">' + mTitle + '</span>' + (cnt ? '<small>หยุด ' + cnt + ' วัน</small>' : '') + '</h4><div class="hv-grid">' + g + '</div></div>';
         }
         h += '</div></div>';
 
@@ -2401,22 +2459,36 @@ document.addEventListener('DOMContentLoaded', function() {
             h += '</div></div>';
         }
         var sw = showWeekly();
-        var keys = Object.keys(HOL).filter(function(k) { return +k.slice(0,4) === y && (sw || !isWeeklyName(HOL[k])); }).sort();
+        var keys = Object.keys(HOL).filter(function(k) { return inRange(k) && (sw || !isWeeklyName(HOL[k])); }).sort();
         h += '<div class="hv-card"><div class="hv-card-h"><h3>รายการวันหยุด</h3>' +
             '<label class="hv-switch"><input type="checkbox" id="hv-wk"' + (sw ? ' checked' : '') + '>แสดงหยุดประจำสัปดาห์</label></div><div class="hv-list" id="hv-list">';
-        if (!keys.length) h += '<div class="hv-empty">ไม่พบวันหยุดของปี ' + (y + 543) + ' ในชีต "วันหยุด"</div>';
-        var lastM = -1, nk = nx ? nx.k : '';
+        if (!keys.length) h += '<div class="hv-empty">ไม่พบวันหยุด' + (ahead ? 'ในช่วง ' + rangeLabel(r) : 'ของปี ' + (y + 543)) + ' ในชีต "วันหยุด"</div>';
+        var lastM = '', nk = nx ? nx.k : '';
         keys.forEach(function(k) {
             var d = hParse(k), weekly = isWeeklyName(HOL[k]);
-            if (d.getMonth() !== lastM) { lastM = d.getMonth(); h += '<div class="hv-lm">' + MONTHS_FULL_TH[lastM] + ' ' + (y + 543) + '</div>'; }
+            var ym = d.getFullYear() + '-' + d.getMonth();
+            if (ym !== lastM) { lastM = ym; h += '<div class="hv-lm">' + MONTHS_FULL_TH[d.getMonth()] + ' ' + (d.getFullYear() + 543) + '</div>'; }
             var diff = dayDiff(today, d);
             var tag = !weekly && diff >= 0 && diff <= 7 ? '<span class="hv-tag soon">' + (diff === 0 ? 'วันนี้' : diff === 1 ? 'พรุ่งนี้' : 'อีก ' + diff + ' วัน') + '</span>' : '';
-            h += '<div class="hv-li' + (weekly ? ' wkoff' : '') + (k < hYmd(today) ? ' past' : '') + (k === nk ? ' next' : '') + '" id="hv-li-' + k + '" data-m="' + d.getMonth() + '">' +
+            h += '<div class="hv-li' + (weekly ? ' wkoff' : '') + (k < hYmd(today) ? ' past' : '') + (k === nk ? ' next' : '') + '" id="hv-li-' + k + '" data-m="' + ym + '">' +
                 '<div class="dt"><b>' + d.getDate() + '</b><small>' + MONTHS_TH[d.getMonth()] + '</small></div>' +
                 '<div><div class="nm">' + esc(HOL[k]) + '</div><div class="sb">วัน' + DAYS_TH[d.getDay()] + (d.getDay() === 0 && !weekly ? ' · ตรงกับวันอาทิตย์' : '') + '</div></div>' + tag + '</div>';
         });
         h += '</div></div></div></div>';
         box.innerHTML = h;
+
+        // เลื่อนรายการด้านข้างให้วันหยุดถัดไปอยู่บนสุด (ไม่ต้องเลื่อนหาเอง)
+        var list = document.getElementById('hv-list'), nxEl = nk && document.getElementById('hv-li-' + nk);
+        if (list && nxEl) {
+            var head = list.querySelector('.hv-lm');
+            list.scrollTop = Math.max(0, nxEl.offsetTop - (head ? head.offsetHeight : 0) - 8);
+        }
+    }
+
+    function scrollToCurrentMonth(smooth) {
+        var t = new Date();
+        var el = document.getElementById('hv-m-' + t.getFullYear() + '-' + t.getMonth());
+        if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
     }
 
     function updateHolidayBadge() {
@@ -2427,7 +2499,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function applyHolidays(list) {
-        HOL = {};
+        HOL = {}; wkCache = {};
         (Array.isArray(list) ? list : []).forEach(function(h) { if (h && h.date) HOL[h.date] = h.name; });
         holLoaded = true; holLoading = false;
         updateHolidayBadge();
@@ -2465,7 +2537,8 @@ document.addEventListener('DOMContentLoaded', function() {
         Object.values(iframeCache).forEach(function(f) { f.classList.remove('visible'); });
         holidayView.classList.add('show');
         holidayView.scrollTop = 0;
-        if (!holLoaded) loadHolidays(); else renderHolidays();
+        var t0 = new Date(); holStart = new Date(t0.getFullYear(), t0.getMonth(), 1); holYear = t0.getFullYear();
+        if (!holLoaded) loadHolidays(); else { renderHolidays(); if (holMode === 'year') scrollToCurrentMonth(false); }
         if (IS_MOBILE()) closeSidebar();
     }
     function hideHolidayView() {
@@ -2575,12 +2648,28 @@ document.addEventListener('DOMContentLoaded', function() {
     holidayBtn.addEventListener('click', openHolidayView);
     document.getElementById('hv-close').addEventListener('click', function() { hideHolidayView(); showWelcomeState(); });
     document.getElementById('hv-reload').addEventListener('click', function() { loadHolidays(true); });
-    document.getElementById('hv-prev').addEventListener('click', function() { holYear--; renderHolidays(); });
-    document.getElementById('hv-next').addEventListener('click', function() { holYear++; renderHolidays(); });
+    function shiftHol(step) {
+        if (holMode === 'ahead') holStart = new Date(holStart.getFullYear(), holStart.getMonth() + step, 1);
+        else holYear += step;
+        renderHolidays();
+    }
+    document.getElementById('hv-prev').addEventListener('click', function() { shiftHol(-1); });
+    document.getElementById('hv-next').addEventListener('click', function() { shiftHol(1); });
     document.getElementById('hv-today').addEventListener('click', function() {
-        holYear = new Date().getFullYear(); renderHolidays();
-        var el = document.getElementById('hv-m' + new Date().getMonth());
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var t = new Date();
+        holYear = t.getFullYear(); holStart = new Date(t.getFullYear(), t.getMonth(), 1);
+        renderHolidays();
+        if (holMode === 'ahead') holidayView.scrollTo({ top: 0, behavior: 'smooth' });
+        else scrollToCurrentMonth(true);
+    });
+    document.getElementById('hv-seg').addEventListener('click', function(e) {
+        var b = e.target.closest('[data-mode]'); if (!b || b.dataset.mode === holMode) return;
+        holMode = b.dataset.mode;
+        try { localStorage.setItem(HOL_MODE_KEY, holMode); } catch (err) {}
+        var t = new Date();
+        holYear = t.getFullYear(); holStart = new Date(t.getFullYear(), t.getMonth(), 1);
+        renderHolidays();
+        if (holMode === 'year') scrollToCurrentMonth(true);
     });
     holidayView.addEventListener('change', function(e) {
         if (e.target.id !== 'hv-wk') return;
@@ -2601,7 +2690,7 @@ document.addEventListener('DOMContentLoaded', function() {
             holidayView.querySelectorAll('.hv-d.sel').forEach(function(x) { x.classList.remove('sel'); });
             var c = holidayView.querySelector('.hv-d[data-k="' + k + '"]');
             if (c) { c.classList.add('sel'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-            else { var mm = document.getElementById('hv-m' + row.dataset.m); if (mm) mm.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            else { var mm = document.getElementById('hv-m-' + row.dataset.m); if (mm) mm.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
         }
     });
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && holidayView.classList.contains('show') && !newsModal.classList.contains('show')) { hideHolidayView(); showWelcomeState(); } });
