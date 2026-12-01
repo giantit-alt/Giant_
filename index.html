@@ -1831,8 +1831,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var contentArea = document.getElementById('content-area');
     var welcomeSlider = document.getElementById('welcome-slider');
     var iframeCache = {};
-    var frameOrder = [], MAX_KEEP_FRAMES = 2;   // จำนวนหน้าระบบที่เปิดค้างไว้พร้อมกัน (กลับไปหน้าเดิมเร็ว) — มากกว่านี้จะปิดหน้าที่เก่าสุด
-    var BOOKING_SRC = 'https://script.google.com/a/macros/giantinterholding.co.th/s/AKfycbzx1grDDBJWrDTth0rD4KEPRqMf4_djzsRg5rj1K9iZjRYfmOLB5fHNFzczcEQYZnz-lw/exec';
+    var BOOKING_SRC = 'https://gih-logistics-booking.giant-it.workers.dev/';
     var MANAGER_SRC = 'https://script.google.com/macros/s/AKfycbx-JdDpoaQFO4plfTfR5Swm6Rcr9sGcQ_gIObbzFTnBK1Gvdw95J_kEL-ONfBozSfR8Xw/exec';
     var MEETING_SRC = 'https://script.google.com/a/macros/giantinterholding.co.th/s/AKfycbwIKDApo_ZrhKsfQ5IOZAdslWwUHsgVOjYn5UCeFVBjHwDvVjrV8eBbRO9T_H9-Jq1VJw/exec';
     var bookingBtn = document.getElementById('booking-btn');
@@ -1880,13 +1879,6 @@ document.addEventListener('DOMContentLoaded', function() {
         if (src !== MEETING_SRC) stopMeetingFrame();
         welcomeSlider.style.display = 'none';
         Object.values(iframeCache).forEach(function(f) { f.classList.remove('visible'); });
-        // ⚡ เก็บหน้าระบบที่เปิดค้างไว้ได้สูงสุด 2 หน้า (หน้าที่ซ่อนอยู่ยังทำงาน/ดึงข้อมูลเบื้องหลัง แย่งคิวเซิร์ฟเวอร์ Google กับหน้าที่กำลังใช้)
-        frameOrder = frameOrder.filter(function(k) { return k !== src && iframeCache[k]; });
-        frameOrder.push(src);
-        while (frameOrder.length > MAX_KEEP_FRAMES) {
-            var old = frameOrder.shift();
-            if (iframeCache[old] && old !== AUDIT_SRC) { iframeCache[old].remove(); delete iframeCache[old]; }
-        }
         if (!iframeCache[src]) {
             setMainLoading(true);
             var iframe = document.createElement('iframe'); iframe.className = 'app-iframe'; iframe.src = src;
@@ -2659,6 +2651,7 @@ document.addEventListener('DOMContentLoaded', function() {
             loader.setAttribute('aria-busy', 'false');
         }
     }
+
     // แตะ/คลิกตัวละคร → กระโดด + เปลี่ยนคำพูด
     function mascotClick(e) {
         var mz = e.target.closest('.mz'); if (!mz) return;
